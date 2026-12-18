@@ -4,7 +4,13 @@ Painel de análise da produção de petróleo e gás no mar brasileiro, de 2019 
 
 > Projeto pessoal de portfólio. Usa apenas dados públicos da ANP. Nenhum dado de empresa empregadora foi utilizado.
 
-![Página Visão geral do painel](docs/img/pagina-1-visao-geral.png)
+### ▶ [Abrir o painel interativo](https://app.powerbi.com/view?r=eyJrIjoiMWY1NjhjYzItNzExMC00MmZmLWJkYTUtYmU3MzM4Mzc4NjJiIiwidCI6ImE3ZjljMWRiLTYzMTAtNDcxMy05YzVkLWUwYmRkMDU1MzViYSJ9)
+
+Não precisa de conta nem de licença. Clique na imagem para abrir.
+
+[![Página Visão geral do painel. Clique para abrir o painel interativo](docs/img/pagina-1-visao-geral.png)](https://app.powerbi.com/view?r=eyJrIjoiMWY1NjhjYzItNzExMC00MmZmLWJkYTUtYmU3MzM4Mzc4NjJiIiwidCI6ImE3ZjljMWRiLTYzMTAtNDcxMy05YzVkLWUwYmRkMDU1MzViYSJ9)
+
+O painel também pode ser visto incorporado numa página: [lpaes93.github.io/anp-producao-offshore](https://lpaes93.github.io/anp-producao-offshore/)
 
 ## Perguntas que o painel responde
 
@@ -91,9 +97,11 @@ anp-producao-offshore/
 │   ├── consultas.pq                # consultas Power Query que leem os Parquet
 │   ├── medidas.tmdl                # medidas DAX (aplicar pela exibição TMDL)
 │   ├── tema-anp-offshore.json      # tema do relatório
-│   └── fundos/                     # planos de fundo 1920 × 1080 (PowerPoint e PNG)
+│   ├── fundos/                     # planos de fundo 1920 × 1080 (PowerPoint e PNG)
+│   ├── Painel de Produção Offshore no Brasil.pbip              # abra este arquivo no Power BI
+│   ├── Painel de Produção Offshore no Brasil.Report/           # páginas e visuais (PBIR)
+│   └── Painel de Produção Offshore no Brasil.SemanticModel/    # modelo, relacionamentos e medidas (TMDL)
 ├── docs/img/                       # imagens do README
-├── *.pbip e pastas .Report / .SemanticModel   # projeto do Power BI
 ├── data/                           # gerada pelos scripts (não versionada)
 ├── requirements.txt
 └── README.md
@@ -110,7 +118,7 @@ python src/download.py            # baixa os dados da ANP
 python src/transform.py           # gera data/processed/*.parquet e mostra os totais de conferência
 ```
 
-Depois, abra o arquivo `.pbip` no Power BI Desktop e ajuste o parâmetro `PastaDados` para o caminho da pasta `data\processed\` no seu computador.
+Depois, abra `powerbi/Painel de Produção Offshore no Brasil.pbip` no Power BI Desktop e ajuste o parâmetro `PastaDados` (Transformar dados > Gerenciar parâmetros) para o caminho da pasta `data\processed\` no seu computador.
 
 ## Próximos passos
 
@@ -118,6 +126,7 @@ Depois, abra o arquivo `.pbip` no Power BI Desktop e ajuste o parâmetro `PastaD
 - Empresas concessionárias e operadoras dos campos (tabela de campos da ANP).
 - Previsto x realizado com a previsão de produção publicada pela ANP.
 - Atualização mensal automática com Apache Airflow em Docker.
+- Atualização automática do painel publicado (hoje, a versão na web é republicada manualmente a partir do Power BI Desktop).
 
 ## Fonte
 
