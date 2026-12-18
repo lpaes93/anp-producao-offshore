@@ -1,0 +1,17 @@
+# Ambiente Python
+.venv/
+__pycache__/
+*.pyc
+
+# Dados (são baixados e gerados pelos scripts)
+data/raw/
+data/processed/
+
+# Power BI: versione o projeto em formato .pbip, não o .pbix
+*.pbix
+.pbi/cache.abf
+**/.pbi/localSettings.json
+
+# Sistema
+.DS_Store
+Thumbs.db

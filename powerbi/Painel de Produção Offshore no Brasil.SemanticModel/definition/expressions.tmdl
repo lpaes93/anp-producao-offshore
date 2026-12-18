@@ -1,0 +1,8 @@
+/// Caminho completo da pasta data\processed do projeto, terminando em . Ajuste ao abrir o projeto em outro computador
+expression PastaDados = "C:\Users\Lucas\Documents\Projeto Painel de Produção Offshore no Brasil (dados abertos ANP)\data\processed\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 69ec1b50-40da-4cd5-846f-f72c1753caa7
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Text
+

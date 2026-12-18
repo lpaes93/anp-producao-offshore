@@ -1,0 +1,86 @@
+table dCalendario
+	lineageTag: b17f6605-316a-445d-8b89-e11d57112818
+	dataCategory: Time
+
+	column Data
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 1cbf55b2-9211-4794-860b-f5e899ce1a39
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: ce8fbbeb-90f5-4226-a01d-d7e4e261b947
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = User
+
+	column MesNum
+		dataType: int64
+		formatString: 0
+		lineageTag: 5fc6a6de-d122-4f42-b298-a2637c880b3b
+		summarizeBy: none
+		sourceColumn: MesNum
+
+		annotation SummarizationSetBy = User
+
+	column Mes
+		dataType: string
+		lineageTag: b19b14de-5f18-4d11-9995-1a3be82146be
+		summarizeBy: none
+		sourceColumn: Mes
+		sortByColumn: MesNum
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesAbrev
+		dataType: string
+		lineageTag: aa19a8f9-1ab9-4ab4-8155-70cb561be8a4
+		summarizeBy: none
+		sourceColumn: MesAbrev
+		sortByColumn: MesNum
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnoMes
+		dataType: string
+		lineageTag: 7e59d90a-e0e8-48c6-ba34-9c239c904f6b
+		summarizeBy: none
+		sourceColumn: AnoMes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: string
+		lineageTag: d1092c70-46ed-4781-ad4b-3d307db9ae4d
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dCalendario = m
+		mode: import
+		queryGroup: Dimensoes
+		source =
+				let
+				    Fonte = Parquet.Document(File.Contents(PastaDados & "dCalendario.parquet"))
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

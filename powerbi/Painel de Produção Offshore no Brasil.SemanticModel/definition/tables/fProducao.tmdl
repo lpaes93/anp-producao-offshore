@@ -1,0 +1,114 @@
+/// Produção mensal no mar por poço, campo e instalação, de 01/2019 em diante: óleo, condensado e água em m³; gás associado e não associado em mil m³. Uma linha por poço × campo × instalação × mês.
+table fProducao
+	lineageTag: 8d6840c5-d581-495b-a208-df731ae28305
+
+	column Data
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: cbd26fd2-a066-4b52-8331-f489bcbe69d4
+		summarizeBy: none
+		sourceColumn: Data
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Poco
+		dataType: string
+		isHidden
+		lineageTag: 275d7800-8886-4811-a426-99c2b85c6e03
+		summarizeBy: none
+		sourceColumn: Poco
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Campo
+		dataType: string
+		isHidden
+		lineageTag: 99d86abd-ef62-4a98-8c74-d0bbfc06534b
+		summarizeBy: none
+		sourceColumn: Campo
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Instalacao
+		dataType: string
+		isHidden
+		lineageTag: f8224995-885e-48cd-b3a5-0fa985febada
+		summarizeBy: none
+		sourceColumn: Instalacao
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Oleo_m3
+		dataType: double
+		lineageTag: de309ec9-b4a5-4a50-b496-46c62cdf2778
+		summarizeBy: sum
+		sourceColumn: Oleo_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Condensado_m3
+		dataType: double
+		lineageTag: ad8319e5-5b23-4b25-b979-c0f43061113b
+		summarizeBy: sum
+		sourceColumn: Condensado_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GasAssoc_mil_m3
+		dataType: double
+		lineageTag: ddc184d2-792f-4cac-b697-e9169ef7c4a5
+		summarizeBy: sum
+		sourceColumn: GasAssoc_mil_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GasNaoAssoc_mil_m3
+		dataType: double
+		lineageTag: bcf8d8a1-e439-4e70-8a8b-2a9fa19323d2
+		summarizeBy: sum
+		sourceColumn: GasNaoAssoc_mil_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Agua_m3
+		dataType: double
+		lineageTag: 1389c039-f578-41ac-b3cf-aec225c51ea2
+		summarizeBy: sum
+		sourceColumn: Agua_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fProducao = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+				    Fonte = Parquet.Document(File.Contents(PastaDados & "fProducao.parquet"))
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

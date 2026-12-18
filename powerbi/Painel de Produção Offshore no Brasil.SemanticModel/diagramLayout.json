@@ -1,0 +1,113 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1304.0606598202116,
+            "y": 62.707519485406237
+          },
+          "nodeIndex": "dCalendario",
+          "nodeLineageTag": "b17f6605-316a-445d-8b89-e11d57112818",
+          "size": {
+            "height": 341.01598771776708,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 199.49536676750159,
+            "y": 834.65748945782354
+          },
+          "nodeIndex": "dCampo",
+          "nodeLineageTag": "91f3f7f4-32d6-43cb-88ca-e5b2dd98ac61",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 595.07043328824352,
+            "y": 0
+          },
+          "nodeIndex": "dInstalacao",
+          "nodeLineageTag": "6ad5925e-32cd-4872-b836-c0271b2b1e8d",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 100.07321955714923,
+            "y": 318.28321080436439
+          },
+          "nodeIndex": "dPoco",
+          "nodeLineageTag": "2b7b12da-0e5f-42bb-a258-c43cc5814cdd",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 569.31729909195678,
+            "y": 347.79197187854646
+          },
+          "nodeIndex": "fInjecao",
+          "nodeLineageTag": "82fb80c5-8f13-41ea-a906-f7e0073c44b3",
+          "size": {
+            "height": 411.33731863187279,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 905.866629447779,
+            "y": 388.11061660726284
+          },
+          "nodeIndex": "fProducao",
+          "nodeLineageTag": "8d6840c5-d581-495b-a208-df731ae28305",
+          "size": {
+            "height": 342.50799385888354,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1487.9874402630624,
+            "y": 453.32874472891177
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "df07cb7c-24ac-4d08-b92e-f779ffaabff8",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 63.287087723234038,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

@@ -1,0 +1,32 @@
+relationship 91bed3c9-9dd5-7866-5ec2-859141667038
+	fromColumn: fProducao.Data
+	toColumn: dCalendario.Data
+
+relationship 288126c4-3973-b4c0-e7f1-9801250a71cf
+	fromColumn: fProducao.Poco
+	toColumn: dPoco.Poco
+
+relationship e88ad70d-256e-f934-21d7-8858e8d2f9cd
+	fromColumn: fInjecao.Poco
+	toColumn: dPoco.Poco
+
+relationship 3122554a-c12e-3992-c74f-ce20b2d55e72
+	fromColumn: fInjecao.Data
+	toColumn: dCalendario.Data
+
+relationship bbd8f94e-1a70-13b4-eca4-0de77e3ff79a
+	fromColumn: fInjecao.Campo
+	toColumn: dCampo.Campo
+
+relationship 4646d448-165b-acef-28f0-b43bad3e412e
+	fromColumn: fProducao.Campo
+	toColumn: dCampo.Campo
+
+relationship 9a38e0f7-f4c7-3d74-1deb-90878f921389
+	fromColumn: fInjecao.Instalacao
+	toColumn: dInstalacao.Instalacao
+
+relationship 6fcc29a5-1559-477b-4016-00629018e7ff
+	fromColumn: fProducao.Instalacao
+	toColumn: dInstalacao.Instalacao
+

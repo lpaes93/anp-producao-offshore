@@ -1,0 +1,144 @@
+/// Injeção mensal no mar por poço, campo e instalação: água para recuperação secundária e para descarte (m³), gás, CO₂ e nitrogênio (mil m³), vapor (t), polímeros e outros fluidos (m³). Mesma granularidade de fProducao.
+table fInjecao
+	lineageTag: 82fb80c5-8f13-41ea-a906-f7e0073c44b3
+
+	column Data
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 5b47fa1a-24a9-4e1b-96b0-3c4581d470ab
+		summarizeBy: none
+		sourceColumn: Data
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Poco
+		dataType: string
+		isHidden
+		lineageTag: f19259f4-96cd-4610-ab0a-a057871fb567
+		summarizeBy: none
+		sourceColumn: Poco
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Campo
+		dataType: string
+		isHidden
+		lineageTag: 8aa163bb-0a63-4354-a67c-113c336b80d4
+		summarizeBy: none
+		sourceColumn: Campo
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Instalacao
+		dataType: string
+		isHidden
+		lineageTag: db996396-4ce2-4253-9e45-fb9b38c079d2
+		summarizeBy: none
+		sourceColumn: Instalacao
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column InjGas_mil_m3
+		dataType: double
+		lineageTag: 2daad354-f072-4dbe-ad86-e7d1dfdee54b
+		summarizeBy: sum
+		sourceColumn: InjGas_mil_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InjAguaRecuperacao_m3
+		dataType: double
+		lineageTag: fb1044ef-7fb5-41db-b172-e56d486318db
+		summarizeBy: sum
+		sourceColumn: InjAguaRecuperacao_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InjAguaDescarte_m3
+		dataType: double
+		lineageTag: 7e53166b-8e9c-407f-82c9-7463e3aa0917
+		summarizeBy: sum
+		sourceColumn: InjAguaDescarte_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InjCO2_mil_m3
+		dataType: double
+		lineageTag: 84756a87-cc25-46de-9c5b-293fbf08a707
+		summarizeBy: sum
+		sourceColumn: InjCO2_mil_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InjNitrogenio_mil_m3
+		dataType: double
+		lineageTag: c6b4c4fd-94be-4db3-be12-22de94fe3f32
+		summarizeBy: sum
+		sourceColumn: InjNitrogenio_mil_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InjVapor_t
+		dataType: double
+		lineageTag: ce940b59-0e61-4b83-9b08-78e048080bbe
+		summarizeBy: sum
+		sourceColumn: InjVapor_t
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InjPolimeros_m3
+		dataType: double
+		lineageTag: 849e29f4-8906-466e-be29-97e64d8fb272
+		summarizeBy: sum
+		sourceColumn: InjPolimeros_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InjOutros_m3
+		dataType: double
+		lineageTag: 8ae9cb32-a348-4d69-bd9b-04ebdea3c2bc
+		summarizeBy: sum
+		sourceColumn: InjOutros_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fInjecao = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+				    Fonte = Parquet.Document(File.Contents(PastaDados & "fInjecao.parquet"))
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

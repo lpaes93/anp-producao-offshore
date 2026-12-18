@@ -1,0 +1,42 @@
+/// Um registro por poço, com bacia e estado do registro mais recente.
+table dPoco
+	lineageTag: 2b7b12da-0e5f-42bb-a258-c43cc5814cdd
+
+	column Poco
+		dataType: string
+		isKey
+		lineageTag: c9fe9d48-909a-49ba-8a42-cdaf3c57adee
+		summarizeBy: none
+		sourceColumn: Poco
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bacia
+		dataType: string
+		lineageTag: a5b83cac-db2c-4dd0-b63f-ac6c07767784
+		summarizeBy: none
+		sourceColumn: Bacia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: 277ef854-5569-4443-a51a-4535d66c5147
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dPoco = m
+		mode: import
+		queryGroup: Dimensoes
+		source =
+				let
+				    Fonte = Parquet.Document(File.Contents(PastaDados & "dPoco.parquet"))
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

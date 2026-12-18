@@ -1,0 +1,35 @@
+/// Um registro por instalação de produção, com o tipo (FPSO ou Outra, classificado pelo nome).
+table dInstalacao
+	lineageTag: 6ad5925e-32cd-4872-b836-c0271b2b1e8d
+
+	column Instalacao
+		dataType: string
+		isKey
+		lineageTag: ced46993-892c-4c64-9d1a-16e70681407d
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Instalacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column TipoInstalacao
+		dataType: string
+		lineageTag: ae038426-3346-4daa-86a8-74e1bbdb5118
+		summarizeBy: none
+		sourceColumn: TipoInstalacao
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dInstalacao = m
+		mode: import
+		queryGroup: Dimensoes
+		source =
+				let
+				    Fonte = Parquet.Document(File.Contents(PastaDados & "dInstalacao.parquet"))
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,35 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+/// Tabelas de fatos com os volumes mensais de produção e injeção no mar, por poço, campo e instalação. Fonte: dados abertos da ANP, tratados por src/transform.py.
+queryGroup Fatos
+
+	annotation PBI_QueryGroupOrder = 0
+
+/// Tabelas de apoio que descrevem poços, campos, instalações e datas, usadas para filtrar e agrupar as tabelas de fatos.
+queryGroup Dimensoes
+
+	annotation PBI_QueryGroupOrder = 1
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["PastaDados","fInjecao","fProducao","dCalendario","dCampo","dInstalacao","dPoco","Medidas"]
+
+annotation PBI_ProTooling = ["DevMode","TMDLView_Desktop"]
+
+ref table fInjecao
+ref table fProducao
+ref table dCalendario
+ref table dCampo
+ref table dInstalacao
+ref table dPoco
+ref table Medidas
+
+ref cultureInfo pt-BR
+

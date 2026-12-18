@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Painel de Produção Offshore no Brasil"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "83da1c4c-5be0-4852-8430-be4e70b5723e"
+  }
+}

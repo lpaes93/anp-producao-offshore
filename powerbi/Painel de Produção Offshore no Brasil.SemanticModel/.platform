@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Painel de Produção Offshore no Brasil"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "90091509-03c1-4626-96f6-dae0c6b9ba41"
+  }
+}

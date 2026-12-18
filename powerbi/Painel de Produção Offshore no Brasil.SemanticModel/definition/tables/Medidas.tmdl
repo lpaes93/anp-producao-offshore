@@ -1,0 +1,257 @@
+table Medidas
+	lineageTag: df07cb7c-24ac-4d08-b92e-f779ffaabff8
+
+	/// Volume de óleo produzido, em m³.
+	measure 'Óleo (m³)' = SUM ( fProducao[Oleo_m3] )
+		formatString: #,0
+		displayFolder: 1. Volumes
+		lineageTag: ea27ca9d-da96-4a38-951e-91aa4c1ad495
+
+	/// Volume de água produzida junto com o óleo e o gás, em m³.
+	measure 'Água (m³)' = SUM ( fProducao[Agua_m3] )
+		formatString: #,0
+		displayFolder: 1. Volumes
+		lineageTag: e07838f6-15f4-4bd0-84be-4f4a71bc6555
+
+	/// Quantidade de poços com produção de óleo maior que zero. Usa contagem distinta porque um poço pode aparecer em vários campos no mesmo mês.
+	measure 'Poços Produtores Ativos' = CALCULATE ( DISTINCTCOUNT ( fProducao[Poco] ), fProducao[Oleo_m3] > 0 )
+		formatString: #,0
+		displayFolder: 5. Poços
+		lineageTag: c198e675-b157-4085-b90d-9ec15add4ca8
+
+	/// Percentual de água no líquido produzido: Água ÷ (Água + Óleo). Indica a maturidade do campo. Aproximação do BSW, já que a ANP não informa sedimentos.
+	measure 'BSW %' = DIVIDE ( [Água (m³)], [Água (m³)] + [Óleo (m³)] )
+		formatString: 0.0%
+		displayFolder: 4. Reservatório
+		lineageTag: 46249c1c-d426-44d1-b480-d7395467a78b
+
+	/// Volume de óleo em barris (1 m³ = 6,2898 bbl).
+	measure 'Óleo (bbl)' = [Óleo (m³)] * 6.2898
+		formatString: #,0
+		displayFolder: 1. Volumes
+		lineageTag: cc47b99b-777b-46a2-80b3-a1a2ca01f4ae
+
+	/// Gás produzido junto com o óleo, em mil m³.
+	measure 'Gás Associado (mil m³)' = SUM ( fProducao[GasAssoc_mil_m3] )
+		formatString: #,0
+		displayFolder: 1. Volumes
+		lineageTag: b5eebe7e-0937-41c9-9128-bb052bd78512
+
+	/// Gás associado mais gás não associado, em mil m³.
+	measure 'Gás Total (mil m³)' = SUM ( fProducao[GasAssoc_mil_m3] ) + SUM ( fProducao[GasNaoAssoc_mil_m3] )
+		formatString: #,0
+		displayFolder: 1. Volumes
+		lineageTag: 600cf332-773b-490d-a945-ec4bbe1893f6
+
+	/// Água injetada para recuperação secundária e para descarte, em m³.
+	measure 'Injeção de Água (m³)' = SUM ( fInjecao[InjAguaRecuperacao_m3] ) + SUM ( fInjecao[InjAguaDescarte_m3] )
+		formatString: #,0
+		displayFolder: 1. Volumes
+		lineageTag: b35273cb-721b-4f11-aaf9-cee8fed026f4
+
+	/// Gás injetado nos reservatórios, em mil m³.
+	measure 'Injeção de Gás (mil m³)' = SUM ( fInjecao[InjGas_mil_m3] )
+		formatString: #,0
+		displayFolder: 1. Volumes
+		lineageTag: 4a3e4a01-9068-42a0-b9a4-8982a8cc0d3f
+
+	/// Gás carbônico injetado, em mil m³.
+	measure 'Injeção de CO2 (mil m³)' = SUM ( fInjecao[InjCO2_mil_m3] )
+		formatString: #,0
+		displayFolder: 1. Volumes
+		lineageTag: 22d7cf2c-c2c1-4cff-9cf1-90d3fd5a42f7
+
+	/// Soma dos dias dos meses com produção no contexto (cada mês conta inteiro). Funciona em qualquer eixo: dia, mês ou ano.
+	measure 'Dias no Período' = SUMX ( VALUES ( fProducao[Data] ), DAY ( EOMONTH ( fProducao[Data], 0 ) ) )
+		formatString: #,0
+		displayFolder: 2. Médias por dia
+		lineageTag: 46fed400-eaa4-4d9a-963f-c5425737dc07
+
+	/// Média diária de óleo no período, em m³/dia.
+	measure 'Óleo (m³/dia)' = DIVIDE ( [Óleo (m³)], [Dias no Período] )
+		formatString: #,0
+		displayFolder: 2. Médias por dia
+		lineageTag: 5269335b-70ec-40f6-8fb1-a5e8636c9666
+
+	/// Média diária de óleo no período, em barris por dia.
+	measure 'Óleo (bbl/dia)' = DIVIDE ( [Óleo (bbl)], [Dias no Período] )
+		formatString: #,0
+		displayFolder: 2. Médias por dia
+		lineageTag: e4a0d0d9-162a-49af-bc08-1db87719b8d9
+
+	/// Óleo acumulado de janeiro até o mês filtrado, em m³.
+	measure 'Óleo Acumulado no Ano' = TOTALYTD ( [Óleo (m³)], dCalendario[Data] )
+		formatString: #,0
+		displayFolder: 3. Tempo
+		lineageTag: 0a7171ba-202a-4de9-a447-6528a088900b
+
+	/// Óleo do mês anterior ao filtrado, em m³.
+	measure 'Óleo Mês Anterior' = CALCULATE ( [Óleo (m³)], DATEADD ( dCalendario[Data], -1, MONTH ) )
+		formatString: #,0
+		displayFolder: 3. Tempo
+		lineageTag: 6b40e1fd-4159-4fa8-afe9-bf12e32f14e9
+
+	/// Diferença de óleo em relação ao mês anterior, em m³.
+	measure 'Variação Mensal (m³)' = IF ( NOT ISBLANK ( [Óleo Mês Anterior] ), [Óleo (m³)] - [Óleo Mês Anterior] )
+		formatString: #,0
+		displayFolder: 3. Tempo
+		lineageTag: 8b7d5334-acb7-4d71-baf5-740918aa240c
+
+	/// Variação percentual do óleo em relação ao mês anterior.
+	measure 'Variação Mensal %' = DIVIDE ( [Variação Mensal (m³)], [Óleo Mês Anterior] )
+		formatString: 0.0%
+		displayFolder: 3. Tempo
+		lineageTag: 8c6c100b-599c-49c4-90b6-f5f51b50c33e
+
+	/// Óleo no mesmo período do ano anterior, em m³. Use para comparar anos incompletos, como 2026.
+	measure 'Óleo Mesmo Período Ano Anterior' = CALCULATE ( [Óleo (m³)], SAMEPERIODLASTYEAR ( dCalendario[Data] ) )
+		formatString: #,0
+		displayFolder: 3. Tempo
+		lineageTag: ef8b8ea9-0adf-45d0-870d-94c2a0553bea
+
+	/// Variação percentual do óleo em relação ao mesmo período do ano anterior.
+	measure 'Variação Anual %' = DIVIDE ( [Óleo (m³)] - [Óleo Mesmo Período Ano Anterior], [Óleo Mesmo Período Ano Anterior] )
+		formatString: 0.0%
+		displayFolder: 3. Tempo
+		lineageTag: 86b9ef1d-54f5-46ba-9904-761cfd0c0704
+
+	/// Razão gás-óleo: m³ de gás associado por m³ de óleo.
+	measure 'RGO (m³/m³)' = DIVIDE ( [Gás Associado (mil m³)] * 1000, [Óleo (m³)] )
+		formatString: #,0.0
+		displayFolder: 4. Reservatório
+		lineageTag: 4e018965-90f6-4862-ac82-6c19efce407e
+
+	/// Água injetada dividida pelo líquido produzido (óleo + água).
+	measure 'Razão Injeção de Água / Líquido Produzido' = DIVIDE ( [Injeção de Água (m³)], [Óleo (m³)] + [Água (m³)] )
+		formatString: 0.0%
+		displayFolder: 4. Reservatório
+		lineageTag: 4de4429d-2475-4009-9855-77d8e8d492e8
+
+	/// Quantidade de poços que injetaram água, gás ou CO2 no período.
+	measure 'Poços Injetores Ativos' =
+			CALCULATE (
+			    DISTINCTCOUNT ( fInjecao[Poco] ),
+			    FILTER (
+			        fInjecao,
+			        fInjecao[InjGas_mil_m3] + fInjecao[InjAguaRecuperacao_m3]
+			            + fInjecao[InjAguaDescarte_m3] + fInjecao[InjCO2_mil_m3] > 0
+			    )
+			)
+		formatString: #,0
+		displayFolder: 5. Poços
+		lineageTag: 01cebeac-b015-4b8b-89b6-acb84618a7ec
+
+	/// Óleo médio por poço produtor ativo, em m³.
+	measure 'Óleo por Poço (m³)' = DIVIDE ( [Óleo (m³)], [Poços Produtores Ativos] )
+		formatString: #,0
+		displayFolder: 5. Poços
+		lineageTag: c0964852-17da-4636-9565-6570e2eaf7f3
+
+	/// Participação do item no óleo total do período, ignorando os filtros de campo, instalação e poço.
+	measure 'Participação no Total %' = DIVIDE ( [Óleo (m³)], CALCULATE ( [Óleo (m³)], ALL ( dCampo ), ALL ( dInstalacao ), ALL ( dPoco ) ) )
+		formatString: 0.0%
+		displayFolder: 6. Participação
+		lineageTag: b5c9516e-7949-45de-be39-c1cf032c5fd8
+
+	/// Percentual acumulado do óleo, dos poços que mais produzem para os que menos produzem. Use com dPoco[Poco] no eixo, ordenado pelo óleo.
+	measure 'Pareto % Acumulado' =
+			VAR OleoAtual = [Óleo (m³)]
+			VAR Pocos =
+			    ADDCOLUMNS ( ALLSELECTED ( dPoco[Poco] ), "@Oleo", [Óleo (m³)] )
+			VAR Acumulado = SUMX ( FILTER ( Pocos, [@Oleo] >= OleoAtual ), [@Oleo] )
+			RETURN
+			    IF ( OleoAtual > 0, DIVIDE ( Acumulado, SUMX ( Pocos, [@Oleo] ) ) )
+		formatString: 0.0%
+		displayFolder: 6. Participação
+		lineageTag: a515fb76-af8c-4c38-a205-16558e0c1f60
+
+	/// Sinaliza poços que pararam de produzir ou tiveram queda de óleo acima de 30% em relação ao mês anterior.
+	measure 'Alerta de Poço' =
+			VAR Atual = [Óleo (m³)]
+			VAR Anterior = [Óleo Mês Anterior]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        Anterior > 0 && ( ISBLANK ( Atual ) || Atual = 0 ), "Parou de produzir",
+			        [Variação Mensal %] < -0.3, "Queda acima de 30%",
+			        BLANK ()
+			    )
+		displayFolder: 7. Alertas
+		lineageTag: c5b4975e-f906-4f02-a382-0e1e346c5163
+
+	/// Último mês com dados no modelo, no formato MM/AAAA. Ignora os filtros.
+	measure 'Mês de Atualização' = FORMAT ( CALCULATE ( MAX ( fProducao[Data] ), ALL ( fProducao ) ), "MM/YYYY" )
+		displayFolder: 8. Cartões
+		lineageTag: 166f331d-e304-4fc1-9450-dab1d11ebd3b
+
+	/// Último mês com dados dentro dos filtros aplicados. Base das medidas dos cartões.
+	measure 'Último Mês Filtrado' = MAX ( fProducao[Data] )
+		formatString: mmm/yyyy
+		displayFolder: 8. Cartões
+		lineageTag: e66e7645-7473-4ae6-8af1-2d62463ca764
+
+	/// Texto para a legenda dos cartões, por exemplo: Em out/2026.
+	measure 'Rótulo Último Mês' = "Em " & FORMAT ( [Último Mês Filtrado], "MMM/YYYY" )
+		displayFolder: 8. Cartões
+		lineageTag: 5fd4720f-d8c2-49c6-b41a-328dda487fcc
+
+	/// Média diária de óleo no último mês com dados, em m³/dia.
+	measure 'Óleo (m³/dia) Último Mês' =
+			VAR Ult = [Último Mês Filtrado]
+			RETURN
+			    CALCULATE ( [Óleo (m³/dia)], DATESBETWEEN ( dCalendario[Data], Ult, EOMONTH ( Ult, 0 ) ) )
+		formatString: #,0
+		displayFolder: 8. Cartões
+		lineageTag: 12694e2b-b61d-42dc-99b5-14e7fba83dbf
+
+	/// Variação da média diária de óleo do último mês em relação ao mesmo mês do ano anterior.
+	measure 'Variação vs Ano Anterior % Último Mês' =
+			VAR Ult = [Último Mês Filtrado]
+			VAR Atual =
+			    CALCULATE ( [Óleo (m³/dia)], DATESBETWEEN ( dCalendario[Data], Ult, EOMONTH ( Ult, 0 ) ) )
+			VAR Anterior =
+			    CALCULATE ( [Óleo (m³/dia)], DATESBETWEEN ( dCalendario[Data], EDATE ( Ult, -12 ), EOMONTH ( Ult, -12 ) ) )
+			RETURN
+			    DIVIDE ( Atual - Anterior, Anterior )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 8. Cartões
+		lineageTag: 6e06b1ed-34d6-438f-b791-3177c0f7f53d
+
+	/// Óleo acumulado de janeiro até o último mês com dados do ano, em m³.
+	measure 'Óleo Acumulado no Ano Último Mês' =
+			VAR Ult = [Último Mês Filtrado]
+			RETURN
+			    CALCULATE ( [Óleo (m³)], DATESBETWEEN ( dCalendario[Data], DATE ( YEAR ( Ult ), 1, 1 ), EOMONTH ( Ult, 0 ) ) )
+		formatString: #,0
+		displayFolder: 8. Cartões
+		lineageTag: c62417cb-32c1-40be-9e73-ee28e22db84a
+
+	/// BSW do último mês com dados.
+	measure 'BSW % Último Mês' =
+			VAR Ult = [Último Mês Filtrado]
+			RETURN
+			    CALCULATE ( [BSW %], DATESBETWEEN ( dCalendario[Data], Ult, EOMONTH ( Ult, 0 ) ) )
+		formatString: 0.0%
+		displayFolder: 8. Cartões
+		lineageTag: 7ac2384b-2421-44d7-a1bc-74458648479c
+
+	/// Poços com produção de óleo no último mês com dados.
+	measure 'Poços Produtores Último Mês' =
+			VAR Ult = [Último Mês Filtrado]
+			RETURN
+			    CALCULATE ( [Poços Produtores Ativos], DATESBETWEEN ( dCalendario[Data], Ult, EOMONTH ( Ult, 0 ) ) )
+		formatString: #,0
+		displayFolder: 8. Cartões
+		lineageTag: b961318a-4834-41d9-b554-fdb0b17cc539
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Colunas Removidas" = Table.RemoveColumns(Fonte,{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+
