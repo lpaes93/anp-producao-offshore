@@ -13,9 +13,12 @@ table dPoco
 
 	column Bacia
 		dataType: string
+		isHidden
 		lineageTag: a5b83cac-db2c-4dd0-b63f-ac6c07767784
 		summarizeBy: none
 		sourceColumn: Bacia
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

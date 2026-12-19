@@ -14,9 +14,12 @@ table dCampo
 
 	column Bacia
 		dataType: string
+		isHidden
 		lineageTag: e43b2a1e-3990-41e2-9af5-5a180658f7e4
 		summarizeBy: none
 		sourceColumn: Bacia
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -33,6 +36,54 @@ table dCampo
 		lineageTag: 1bad73a7-a752-49d0-8ad6-00cc9ada81ed
 		summarizeBy: none
 		sourceColumn: TipoArea
+
+		annotation SummarizationSetBy = Automatic
+
+	column CampoPadrao
+		dataType: string
+		lineageTag: 004fc7b7-3ef6-42f1-8951-2e40643bd655
+		summarizeBy: none
+		sourceColumn: CampoPadrao
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodigoCampoANP
+		dataType: string
+		lineageTag: 7a09b5d4-945d-4ea9-b71f-5c047c2559f5
+		summarizeBy: none
+		sourceColumn: CodigoCampoANP
+
+		annotation SummarizationSetBy = Automatic
+
+	column SituacaoCampo
+		dataType: string
+		lineageTag: ec4e432f-f0a8-4dad-808e-e946216183ab
+		summarizeBy: none
+		sourceColumn: SituacaoCampo
+
+		annotation SummarizationSetBy = Automatic
+
+	column EstadoCampo
+		dataType: string
+		lineageTag: ed7e2aea-4be5-406e-a762-72444a0d4981
+		summarizeBy: none
+		sourceColumn: EstadoCampo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rodada
+		dataType: string
+		lineageTag: 224e0357-1c11-46ff-99cc-a305b73622ca
+		summarizeBy: none
+		sourceColumn: Rodada
+
+		annotation SummarizationSetBy = Automatic
+
+	column OperadorCampo
+		dataType: string
+		lineageTag: f422484f-69ff-49c9-824a-68c6ba917a7f
+		summarizeBy: none
+		sourceColumn: OperadorCampo
 
 		annotation SummarizationSetBy = Automatic
 

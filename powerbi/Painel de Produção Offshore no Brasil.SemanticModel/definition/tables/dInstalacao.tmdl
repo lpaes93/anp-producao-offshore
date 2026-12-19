@@ -20,6 +20,138 @@ table dInstalacao
 
 		annotation SummarizationSetBy = Automatic
 
+	column InstalacaoPadrao
+		dataType: string
+		lineageTag: d486551e-2537-4b4c-8fca-46d4e8fd208c
+		summarizeBy: none
+		sourceColumn: InstalacaoPadrao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sigla
+		dataType: string
+		lineageTag: d8d78632-f040-4611-8260-eb238761e0b3
+		summarizeBy: none
+		sourceColumn: Sigla
+
+		annotation SummarizationSetBy = Automatic
+
+	column NaListaOficial
+		dataType: string
+		lineageTag: 92398806-4a32-4e25-bd2c-854a65fc2505
+		summarizeBy: none
+		sourceColumn: NaListaOficial
+
+		annotation SummarizationSetBy = Automatic
+
+	column OperadorInstalacao
+		dataType: string
+		lineageTag: 73b892f4-3ab9-486a-acfe-dc6e5934d517
+		summarizeBy: none
+		sourceColumn: OperadorInstalacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column BaciaInstalacao
+		dataType: string
+		lineageTag: 462cd371-b3a2-45f9-a407-a178fe4e8ca0
+		summarizeBy: none
+		sourceColumn: BaciaInstalacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column LaminaDagua_m
+		dataType: int64
+		formatString: 0
+		lineageTag: a591cbc0-3a32-4c19-9679-b60451222291
+		summarizeBy: sum
+		sourceColumn: LaminaDagua_m
+
+		annotation SummarizationSetBy = Automatic
+
+	column SistemaEscoamento
+		dataType: string
+		lineageTag: 5708b2e7-e560-4d9d-a1ad-af71eadebc6a
+		summarizeBy: none
+		sourceColumn: SistemaEscoamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnoInicioOperacao
+		dataType: int64
+		formatString: 0
+		lineageTag: 308d7599-649a-4d15-bcc9-87d2e0bbb2a6
+		summarizeBy: sum
+		sourceColumn: AnoInicioOperacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latitude
+		dataType: double
+		lineageTag: 95dce8cc-209a-4edb-a5cb-3ddf2e034159
+		summarizeBy: sum
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Longitude
+		dataType: double
+		lineageTag: 761bea69-672b-42ad-8ace-95fb3c669741
+		summarizeBy: sum
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CapOleo_bbl_d
+		dataType: double
+		lineageTag: 74d02bd7-3b36-4e9d-9857-ddf6d28f6b3e
+		summarizeBy: sum
+		sourceColumn: CapOleo_bbl_d
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CapOleo_m3_d
+		dataType: double
+		lineageTag: bdfe05de-9863-4b80-a028-53e15dae86be
+		summarizeBy: sum
+		sourceColumn: CapOleo_m3_d
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CapGas_mil_m3_d
+		dataType: double
+		lineageTag: 23d97c73-91af-4bf2-a8f3-5b3a5ea2a785
+		summarizeBy: sum
+		sourceColumn: CapGas_mil_m3_d
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ClassificacaoANP
+		dataType: string
+		lineageTag: f930b5e0-1bc6-40c8-8210-178a817b9e7b
+		summarizeBy: none
+		sourceColumn: ClassificacaoANP
+
+		annotation SummarizationSetBy = Automatic
+
+	column Origem
+		dataType: string
+		lineageTag: 01dbc08b-a32b-4dc3-8700-355dafc48d84
+		summarizeBy: none
+		sourceColumn: Origem
+
+		annotation SummarizationSetBy = Automatic
+
 	partition dInstalacao = m
 		mode: import
 		queryGroup: Dimensoes

@@ -1,0 +1,57 @@
+/// Um registro por campo, com bacia, campo agrupado (une as divisões de um mesmo reservatório, como TUPI, AnC_TUPI e TUPI_ECO) e tipo de área (Campo ou Área não contratada).
+table dCampoPadrao
+	lineageTag: e6b0b166-41b8-4a9c-be9c-3d33938f7cfa
+
+	column CampoPadrao
+		dataType: string
+		lineageTag: c0498ae1-d8ac-44c6-b637-07b6a0c5ba74
+		summarizeBy: none
+		sourceColumn: CampoPadrao
+
+		annotation SummarizationSetBy = Automatic
+
+	column CampoAgrupado
+		dataType: string
+		lineageTag: 89883308-5f35-473a-b6d9-2eda0cf86555
+		summarizeBy: none
+		sourceColumn: CampoAgrupado
+
+		annotation SummarizationSetBy = Automatic
+
+	column TipoArea
+		dataType: string
+		lineageTag: fa7cd0fb-128a-41f1-a269-71248a085acf
+		summarizeBy: none
+		sourceColumn: TipoArea
+
+		annotation SummarizationSetBy = Automatic
+
+	column SituacaoCampo
+		dataType: string
+		lineageTag: c5992cb2-b50e-43bf-a313-a2071da5d7f4
+		summarizeBy: none
+		sourceColumn: SituacaoCampo
+
+		annotation SummarizationSetBy = Automatic
+
+	column OperadorCampo
+		dataType: string
+		lineageTag: 8d6779b1-4a34-4db4-8097-544323dafffc
+		summarizeBy: none
+		sourceColumn: OperadorCampo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dCampoPadrao = m
+		mode: import
+		queryGroup: Dimensoes
+		source =
+				let
+				    Fonte = Parquet.Document(File.Contents(PastaDados & "dCampoPadrao.parquet"))
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

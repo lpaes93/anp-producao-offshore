@@ -1,0 +1,56 @@
+/// Injeção mensal no mar por poço, campo e instalação: água para recuperação secundária e para descarte (m³), gás, CO₂ e nitrogênio (mil m³), vapor (t), polímeros e outros fluidos (m³). Mesma granularidade de fProducao.
+table dEmpresa
+	lineageTag: 32b230ba-0f0f-43f5-90ef-bed44386197a
+
+	column CNPJ
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: f9a9d51f-84f5-4fc9-b216-328f817c7a76
+		summarizeBy: none
+		sourceColumn: CNPJ
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column RazaoSocial
+		dataType: string
+		isHidden
+		lineageTag: cd7e77a4-1030-4764-a42b-0de60fea4e27
+		summarizeBy: none
+		sourceColumn: RazaoSocial
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Empresa
+		dataType: string
+		lineageTag: 5db35c9e-d478-4e69-b359-09e3ca477079
+		summarizeBy: none
+		sourceColumn: Empresa
+
+		annotation SummarizationSetBy = Automatic
+
+	column Grupo
+		dataType: string
+		lineageTag: 2c5eb377-bb9d-43d7-b3bb-93c92a21fd8c
+		summarizeBy: none
+		sourceColumn: Grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dEmpresa = m
+		mode: import
+		queryGroup: Dimensoes
+		source =
+				let
+				    Fonte = Parquet.Document(File.Contents(PastaDados & "dEmpresa.parquet"))
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

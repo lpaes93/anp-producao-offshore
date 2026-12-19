@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "39ab15af557437c0050c",
   "position": {
-    "x": 569.375,
-    "y": 53.75,
-    "z": 11001,
-    "height": 45.625,
-    "width": 153.125,
-    "tabOrder": 11001
+    "x": 568.44094488188978,
+    "y": 51.4015748031496,
+    "z": 12000,
+    "height": 45.354330708661415,
+    "width": 152.69291338582676,
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "card",
@@ -154,23 +154,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "5e380a26bb1ec931429d",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Medidas"
-              }
-            },
-            "Property": "Mês de Atualização"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

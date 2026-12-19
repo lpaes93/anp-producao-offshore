@@ -1,0 +1,26 @@
+/// Injeção mensal no mar por poço, campo e instalação: água para recuperação secundária e para descarte (m³), gás, CO₂ e nitrogênio (mil m³), vapor (t), polímeros e outros fluidos (m³). Mesma granularidade de fProducao.
+table dBacia
+	lineageTag: 48787f7b-558e-41e1-819c-e18264bf0c84
+
+	column Bacia
+		dataType: string
+		isKey
+		lineageTag: 1280acdd-6b1a-4672-935e-33fc7cbb60e2
+		summarizeBy: none
+		sourceColumn: Bacia
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dBacia = m
+		mode: import
+		queryGroup: Dimensoes
+		source =
+				let
+				    Fonte = Parquet.Document(File.Contents(PastaDados & "dBacia.parquet"))
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

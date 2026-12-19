@@ -1,0 +1,134 @@
+/// Injeção mensal no mar por poço, campo e instalação: água para recuperação secundária e para descarte (m³), gás, CO₂ e nitrogênio (mil m³), vapor (t), polímeros e outros fluidos (m³). Mesma granularidade de fProducao.
+table fPrevisao
+	lineageTag: e278f2f8-53c5-401d-ae8c-1bc19fcb6015
+
+	column Data
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: d1878db4-6ebf-40fa-a27c-15a0d6098c47
+		summarizeBy: none
+		sourceColumn: Data
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Bacia
+		dataType: string
+		isHidden
+		lineageTag: 149d36ae-b1a3-46e9-85c1-1c3e67e9e8bc
+		summarizeBy: none
+		sourceColumn: Bacia
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4bda013b-49de-4903-96a4-f1ef1c346840
+		summarizeBy: none
+		sourceColumn: Ano
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column OleoPrev_m3
+		dataType: double
+		lineageTag: cfd42439-82cb-4084-a475-ef49a4fdd923
+		summarizeBy: sum
+		sourceColumn: OleoPrev_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OleoPrevVazao_m3_d
+		dataType: double
+		lineageTag: 5e7e66f5-686b-4f72-b427-f299e109ad9e
+		summarizeBy: sum
+		sourceColumn: OleoPrevVazao_m3_d
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GasPrev_mil_m3
+		dataType: double
+		lineageTag: bae0e24a-1381-41e4-938c-57d41cf87b02
+		summarizeBy: sum
+		sourceColumn: GasPrev_mil_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GasPrevVazao_mil_m3_d
+		dataType: double
+		lineageTag: fb07b29b-ecea-49ca-ad09-f9de7ea15f18
+		summarizeBy: sum
+		sourceColumn: GasPrevVazao_mil_m3_d
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OleoEqPrev_m3
+		dataType: double
+		lineageTag: 3106e327-0c1c-4cc7-9d4c-e7448b17c6fe
+		summarizeBy: sum
+		sourceColumn: OleoEqPrev_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InjAguaPrev_m3
+		dataType: double
+		lineageTag: 421ae499-5424-4840-9bef-5971094b7282
+		summarizeBy: sum
+		sourceColumn: InjAguaPrev_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InjGasPrev_mil_m3
+		dataType: double
+		lineageTag: 8acae4d7-775b-4d61-8441-a23728d889a8
+		summarizeBy: sum
+		sourceColumn: InjGasPrev_mil_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QueimaPrev_mil_m3
+		dataType: double
+		lineageTag: fcd229e2-fcfd-4733-93a0-2306d4b2c226
+		summarizeBy: sum
+		sourceColumn: QueimaPrev_mil_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fPrevisao = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+				    Fonte = Parquet.Document(File.Contents(PastaDados & "fPrevisao.parquet"))
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

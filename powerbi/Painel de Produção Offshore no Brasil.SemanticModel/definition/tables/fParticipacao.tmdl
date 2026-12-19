@@ -1,0 +1,57 @@
+/// Injeção mensal no mar por poço, campo e instalação: água para recuperação secundária e para descarte (m³), gás, CO₂ e nitrogênio (mil m³), vapor (t), polímeros e outros fluidos (m³). Mesma granularidade de fProducao.
+table fParticipacao
+	lineageTag: 8035c1db-955f-4700-ba55-ee904e738c1a
+
+	column CampoPadrao
+		dataType: string
+		isHidden
+		lineageTag: dea9119b-2ff6-4578-ae8b-e171170107d3
+		summarizeBy: none
+		sourceColumn: CampoPadrao
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CNPJ
+		dataType: string
+		isHidden
+		lineageTag: 4966adf0-44c1-46d6-941f-c69d77bac68a
+		summarizeBy: none
+		sourceColumn: CNPJ
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Participacao
+		dataType: double
+		lineageTag: 09747a3d-1c95-4b0b-8d53-62b597788616
+		summarizeBy: none
+		sourceColumn: Participacao
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Operador
+		dataType: string
+		lineageTag: 19dbf8cf-e2b7-4038-a060-e9af950d71d4
+		summarizeBy: none
+		sourceColumn: Operador
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fParticipacao = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+				    Fonte = Parquet.Document(File.Contents(PastaDados & "fParticipacao.parquet"))
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

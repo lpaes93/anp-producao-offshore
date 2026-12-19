@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
   "themeCollection": {
     "baseTheme": {
       "name": "Fluent2-CY26SU11",
@@ -72,6 +72,11 @@
         {
           "name": "Pagina18487311181829648.png",
           "path": "Pagina18487311181829648.png",
+          "type": "Image"
+        },
+        {
+          "name": "visao-executiva08603356185525224.png",
+          "path": "visao-executiva08603356185525224.png",
           "type": "Image"
         }
       ]

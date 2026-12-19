@@ -71,6 +71,14 @@ table dCalendario
 
 		annotation SummarizationSetBy = Automatic
 
+	column TemProducao
+		dataType: string
+		lineageTag: b5e9dd28-4b02-4e4b-b39f-e2391158a22a
+		summarizeBy: none
+		sourceColumn: TemProducao
+
+		annotation SummarizationSetBy = Automatic
+
 	partition dCalendario = m
 		mode: import
 		queryGroup: Dimensoes

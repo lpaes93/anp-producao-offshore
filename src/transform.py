@@ -7,9 +7,18 @@ Saída:   data/processed/*.parquet
     fProducao     poço x campo x mês, volumes produzidos
     fInjecao      poço x campo x mês, volumes injetados
     dPoco         poço, bacia, estado
-    dCampo        campo, bacia, campo agrupado, tipo de área
-    dInstalacao   instalação, tipo
-    dCalendario   uma linha por dia
+    dCampo        campo, campo padrão (R12), bacia, campo agrupado, tipo de área,
+                  código, situação e operador do campo (cadastro de concessionários)
+    dInstalacao   instalação, nome padrão, tipo, operador, lâmina d'água,
+                  coordenadas e capacidade (lista oficial de plataformas, R13)
+    dEmpresa      empresas concessionárias (R14)
+    fParticipacao campo padrão x empresa, participação no contrato (R14)
+    dCampoPadrao  um campo padrão por linha; ponte entre fParticipacao e dCampo (R16)
+    fPrevisao     previsão anual de produção no mar por bacia (R15)
+    dBacia        bacias da produção e da previsão
+    dCalendario   uma linha por dia, até o último ano da previsão
+
+Os cadastros auxiliares são lidos por src/cadastros.py.
 
 Uso:
     python src/transform.py
@@ -29,6 +38,9 @@ from pathlib import Path
 
 import pandas as pd
 
+import cadastros
+
+VERSAO = "1.7"
 RAIZ = Path(__file__).resolve().parents[1]
 PASTA_ENTRADA = RAIZ / "data" / "raw" / "producao_mar"
 PASTA_SAIDA = RAIZ / "data" / "processed"
@@ -203,30 +215,62 @@ def fato(base: pd.DataFrame, medidas: list[str]) -> pd.DataFrame:
     return f.groupby(CHAVES, as_index=False, dropna=False)[colunas].sum()
 
 
+def e_area_nao_contratada(campo: str) -> bool:
+    return campo.upper().startswith("ANC_")
+
+
 def campo_agrupado(campo: str) -> str:
     """'AnC_TUPI' -> 'TUPI', 'BÚZIOS_ECO' -> 'BÚZIOS', 'AnC_Jubarte_Nordeste' -> 'JUBARTE'."""
-    nome = campo[4:] if campo.startswith("AnC_") else campo
+    nome = campo[4:] if e_area_nao_contratada(campo) else campo
     return nome.split("_")[0].strip().upper()
 
 
-def dimensoes(base: pd.DataFrame) -> dict[str, pd.DataFrame]:
+def dimensoes(base: pd.DataFrame, log: dict) -> dict[str, pd.DataFrame]:
     # Último valor conhecido de bacia e estado por poço
     ordenada = base.sort_values("Data")
     d_poco = ordenada.groupby("Poco", as_index=False)[["Bacia", "Estado"]].last()
 
+    # R12: nomes históricos de campo -> nome atual (config/depara_campos.csv)
+    depara = cadastros.depara_campos()
     d_campo = ordenada.groupby("Campo", as_index=False)[["Bacia"]].last()
-    d_campo["CampoAgrupado"] = d_campo["Campo"].map(campo_agrupado)
-    d_campo["TipoArea"] = d_campo["Campo"].str.startswith("AnC_").map(
+    d_campo["CampoPadrao"] = d_campo["Campo"].map(lambda c: cadastros.campo_padrao(c, depara))
+    d_campo["CampoAgrupado"] = d_campo["CampoPadrao"].map(campo_agrupado)
+    d_campo["TipoArea"] = d_campo["CampoPadrao"].map(e_area_nao_contratada).map(
         {True: "Área não contratada", False: "Campo"})
+    log["campos_renomeados"] = {c: p for c, p in zip(d_campo["Campo"], d_campo["CampoPadrao"]) if c != p}
 
-    d_inst = pd.DataFrame({"Instalacao": sorted(base["Instalacao"].dropna().unique())})
-    d_inst["TipoInstalacao"] = d_inst["Instalacao"].str.upper().str.contains("FPSO").map(
-        {True: "FPSO", False: "Outra"})
+    # R14: concessionários, participações e operador do campo
+    d_campo, d_emp, f_part = cadastros.empresas_e_participacoes(d_campo, base, log)
 
+    # R16: dimensão ponte com um CampoPadrao por linha. Liga fParticipacao a dCampo
+    # (o CampoPadrao se repete em dCampo, ex.: LULA e TUPI), para que um filtro de
+    # empresa chegue à produção.
+    d_cp = (d_campo.sort_values("Campo")
+            .groupby("CampoPadrao", as_index=False)
+            .agg(CampoAgrupado=("CampoAgrupado", "first"), TipoArea=("TipoArea", "first"),
+                 SituacaoCampo=("SituacaoCampo", "first"), OperadorCampo=("OperadorCampo", "first")))
+    faltando = sorted(set(f_part["CampoPadrao"]) - set(d_cp["CampoPadrao"]))
+    if faltando:
+        raise SystemExit(f"fParticipacao tem campos fora de dCampoPadrao: {faltando}")
+
+    # R13: instalações ligadas à lista oficial de plataformas em operação
+    d_inst = cadastros.enriquecer_instalacoes(base, log)
+
+    # R15: previsão de produção por bacia
+    f_prev = cadastros.previsao(log)
+    bacias = sorted(set(d_campo["Bacia"].dropna()) | set(d_poco["Bacia"].dropna())
+                    | set(f_prev["Bacia"]))
+    d_bacia = pd.DataFrame({"Bacia": bacias})
+    sem_bacia = sorted(set(f_prev["Bacia"]) - set(d_campo["Bacia"].dropna()))
+    log["previsao"]["bacias_sem_producao_registrada"] = sem_bacia
+
+    # Calendário: do primeiro ano da produção até o fim do último ano da previsão
     inicio = base["Data"].min().replace(month=1, day=1)
-    fim = base["Data"].max() + pd.offsets.MonthEnd(0)
+    ultimo_mes = base["Data"].max() + pd.offsets.MonthEnd(0)
+    fim = max(ultimo_mes, pd.Timestamp(f"{int(f_prev['Ano'].max())}-12-31"))
     datas = pd.date_range(inicio, fim, freq="D")
     d_cal = pd.DataFrame({"Data": datas})
+    d_cal["TemProducao"] = (d_cal["Data"] <= ultimo_mes).map({True: "Sim", False: "Não"})
     d_cal["Ano"] = d_cal["Data"].dt.year
     d_cal["MesNum"] = d_cal["Data"].dt.month
     d_cal["Mes"] = d_cal["MesNum"].map(lambda m: MESES[m - 1].capitalize())
@@ -234,7 +278,8 @@ def dimensoes(base: pd.DataFrame) -> dict[str, pd.DataFrame]:
     d_cal["AnoMes"] = d_cal["Data"].dt.strftime("%Y-%m")
     d_cal["Trimestre"] = "T" + d_cal["Data"].dt.quarter.astype(str)
 
-    return {"dPoco": d_poco, "dCampo": d_campo, "dInstalacao": d_inst, "dCalendario": d_cal}
+    return {"dPoco": d_poco, "dCampo": d_campo, "dInstalacao": d_inst, "dEmpresa": d_emp,
+            "fParticipacao": f_part, "dCampoPadrao": d_cp, "fPrevisao": f_prev, "dBacia": d_bacia, "dCalendario": d_cal}
 
 
 def conferir(f_prod: pd.DataFrame, f_inj: pd.DataFrame) -> dict:
@@ -263,17 +308,34 @@ def conferir(f_prod: pd.DataFrame, f_inj: pd.DataFrame) -> dict:
     return totais
 
 
+def resumo_cadastros(log: dict) -> None:
+    ci, ce = log["cobertura_instalacoes"], log["cobertura_empresas"]
+    print("\nCadastros auxiliares:")
+    print(f"  instalações ligadas à lista oficial: {ci['casados_com_lista_oficial']} de "
+          f"{ci['nomes_na_producao']} nomes ({ci['pct_oleo_casado']:.1f}% do óleo)")
+    print(f"  campos com empresa: {ce['campos_com_empresa']} de {ce['campos_padrao']} "
+          f"({ce['pct_oleo_com_empresa']:.2f}% do óleo)")
+    if ce["campos_sem_registro"]:
+        print(f"  campos sem registro no cadastro atual: {', '.join(ce['campos_sem_registro'])}")
+    if ce["nao_cadastradas_em_empresas_csv"]:
+        print(f"  CNPJs sem nome curto em config/empresas.csv: {ce['nao_cadastradas_em_empresas_csv']}")
+    for alerta in log["alertas_qualidade_plataformas"]:
+        print(f"  alerta: {alerta}")
+    print(f"  previsão: anos {log['previsao']['anos']}")
+
+
 def main() -> None:
     log = {
         "executado_em_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
         "script": "src/transform.py",
+        "versao": VERSAO,
         "entradas": [],
         "saidas": {},
     }
     print("Lendo arquivos de produção:")
     base = carregar(log)
     tabelas = {"fProducao": fato(base, PRODUCAO), "fInjecao": fato(base, INJECAO)}
-    tabelas.update(dimensoes(base))
+    tabelas.update(dimensoes(base, log))
 
     PASTA_SAIDA.mkdir(parents=True, exist_ok=True)
     print("\nGravando:")
@@ -285,6 +347,7 @@ def main() -> None:
         print(f"  {nome}.parquet: {len(df):,} linhas")
 
     log["conferencia"] = conferir(tabelas["fProducao"], tabelas["fInjecao"])
+    resumo_cadastros(log)
     caminho_log = PASTA_SAIDA / "log_transformacao.json"
     caminho_log.write_text(json.dumps(log, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\nLog gravado em: {caminho_log.relative_to(RAIZ)}")

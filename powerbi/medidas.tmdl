@@ -5,107 +5,107 @@ createOrReplace
 		/// Volume de óleo produzido, em m³.
 		measure 'Óleo (m³)' = SUM ( fProducao[Oleo_m3] )
 			formatString: #,0
-			displayFolder: 1. Volumes
+			displayFolder: 01. Volumes
 
 		/// Volume de óleo em barris (1 m³ = 6,2898 bbl).
 		measure 'Óleo (bbl)' = [Óleo (m³)] * 6.2898
 			formatString: #,0
-			displayFolder: 1. Volumes
+			displayFolder: 01. Volumes
 
 		/// Gás produzido junto com o óleo, em mil m³.
 		measure 'Gás Associado (mil m³)' = SUM ( fProducao[GasAssoc_mil_m3] )
 			formatString: #,0
-			displayFolder: 1. Volumes
+			displayFolder: 01. Volumes
 
 		/// Gás associado mais gás não associado, em mil m³.
 		measure 'Gás Total (mil m³)' = SUM ( fProducao[GasAssoc_mil_m3] ) + SUM ( fProducao[GasNaoAssoc_mil_m3] )
 			formatString: #,0
-			displayFolder: 1. Volumes
+			displayFolder: 01. Volumes
 
 		/// Volume de água produzida junto com o óleo e o gás, em m³.
 		measure 'Água (m³)' = SUM ( fProducao[Agua_m3] )
 			formatString: #,0
-			displayFolder: 1. Volumes
+			displayFolder: 01. Volumes
 
 		/// Água injetada para recuperação secundária e para descarte, em m³.
 		measure 'Injeção de Água (m³)' = SUM ( fInjecao[InjAguaRecuperacao_m3] ) + SUM ( fInjecao[InjAguaDescarte_m3] )
 			formatString: #,0
-			displayFolder: 1. Volumes
+			displayFolder: 01. Volumes
 
 		/// Gás injetado nos reservatórios, em mil m³.
 		measure 'Injeção de Gás (mil m³)' = SUM ( fInjecao[InjGas_mil_m3] )
 			formatString: #,0
-			displayFolder: 1. Volumes
+			displayFolder: 01. Volumes
 
 		/// Gás carbônico injetado, em mil m³.
 		measure 'Injeção de CO2 (mil m³)' = SUM ( fInjecao[InjCO2_mil_m3] )
 			formatString: #,0
-			displayFolder: 1. Volumes
+			displayFolder: 01. Volumes
 
 		/// Soma dos dias dos meses com produção no contexto (cada mês conta inteiro). Funciona em qualquer eixo: dia, mês ou ano.
 		measure 'Dias no Período' = SUMX ( VALUES ( fProducao[Data] ), DAY ( EOMONTH ( fProducao[Data], 0 ) ) )
 			formatString: #,0
-			displayFolder: 2. Médias por dia
+			displayFolder: 02. Médias por dia
 
 		/// Média diária de óleo no período, em m³/dia.
 		measure 'Óleo (m³/dia)' = DIVIDE ( [Óleo (m³)], [Dias no Período] )
 			formatString: #,0
-			displayFolder: 2. Médias por dia
+			displayFolder: 02. Médias por dia
 
 		/// Média diária de óleo no período, em barris por dia.
 		measure 'Óleo (bbl/dia)' = DIVIDE ( [Óleo (bbl)], [Dias no Período] )
 			formatString: #,0
-			displayFolder: 2. Médias por dia
+			displayFolder: 02. Médias por dia
 
 		/// Óleo acumulado de janeiro até o mês filtrado, em m³.
 		measure 'Óleo Acumulado no Ano' = TOTALYTD ( [Óleo (m³)], dCalendario[Data] )
 			formatString: #,0
-			displayFolder: 3. Tempo
+			displayFolder: 03. Tempo
 
 		/// Óleo do mês anterior ao filtrado, em m³.
 		measure 'Óleo Mês Anterior' = CALCULATE ( [Óleo (m³)], DATEADD ( dCalendario[Data], -1, MONTH ) )
 			formatString: #,0
-			displayFolder: 3. Tempo
+			displayFolder: 03. Tempo
 
 		/// Diferença de óleo em relação ao mês anterior, em m³.
 		measure 'Variação Mensal (m³)' = IF ( NOT ISBLANK ( [Óleo Mês Anterior] ), [Óleo (m³)] - [Óleo Mês Anterior] )
 			formatString: #,0
-			displayFolder: 3. Tempo
+			displayFolder: 03. Tempo
 
 		/// Variação percentual do óleo em relação ao mês anterior.
 		measure 'Variação Mensal %' = DIVIDE ( [Variação Mensal (m³)], [Óleo Mês Anterior] )
 			formatString: 0.0%
-			displayFolder: 3. Tempo
+			displayFolder: 03. Tempo
 
 		/// Óleo no mesmo período do ano anterior, em m³. Use para comparar anos incompletos, como 2026.
 		measure 'Óleo Mesmo Período Ano Anterior' = CALCULATE ( [Óleo (m³)], SAMEPERIODLASTYEAR ( dCalendario[Data] ) )
 			formatString: #,0
-			displayFolder: 3. Tempo
+			displayFolder: 03. Tempo
 
 		/// Variação percentual do óleo em relação ao mesmo período do ano anterior.
 		measure 'Variação Anual %' = DIVIDE ( [Óleo (m³)] - [Óleo Mesmo Período Ano Anterior], [Óleo Mesmo Período Ano Anterior] )
 			formatString: 0.0%
-			displayFolder: 3. Tempo
+			displayFolder: 03. Tempo
 
 		/// Percentual de água no líquido produzido: Água ÷ (Água + Óleo). Indica a maturidade do campo. Aproximação do BSW, já que a ANP não informa sedimentos.
 		measure 'BSW %' = DIVIDE ( [Água (m³)], [Água (m³)] + [Óleo (m³)] )
 			formatString: 0.0%
-			displayFolder: 4. Reservatório
+			displayFolder: 04. Reservatório
 
 		/// Razão gás-óleo: m³ de gás associado por m³ de óleo.
 		measure 'RGO (m³/m³)' = DIVIDE ( [Gás Associado (mil m³)] * 1000, [Óleo (m³)] )
 			formatString: #,0.0
-			displayFolder: 4. Reservatório
+			displayFolder: 04. Reservatório
 
 		/// Água injetada dividida pelo líquido produzido (óleo + água).
 		measure 'Razão Injeção de Água / Líquido Produzido' = DIVIDE ( [Injeção de Água (m³)], [Óleo (m³)] + [Água (m³)] )
 			formatString: 0.0%
-			displayFolder: 4. Reservatório
+			displayFolder: 04. Reservatório
 
 		/// Quantidade de poços com produção de óleo maior que zero. Usa contagem distinta porque um poço pode aparecer em vários campos no mesmo mês.
 		measure 'Poços Produtores Ativos' = CALCULATE ( DISTINCTCOUNT ( fProducao[Poco] ), fProducao[Oleo_m3] > 0 )
 			formatString: #,0
-			displayFolder: 5. Poços
+			displayFolder: 05. Poços
 
 		/// Quantidade de poços que injetaram água, gás ou CO2 no período.
 		measure 'Poços Injetores Ativos' = ```
@@ -119,17 +119,17 @@ createOrReplace
 				)
 				```
 			formatString: #,0
-			displayFolder: 5. Poços
+			displayFolder: 05. Poços
 
 		/// Óleo médio por poço produtor ativo, em m³.
 		measure 'Óleo por Poço (m³)' = DIVIDE ( [Óleo (m³)], [Poços Produtores Ativos] )
 			formatString: #,0
-			displayFolder: 5. Poços
+			displayFolder: 05. Poços
 
 		/// Participação do item no óleo total do período, ignorando os filtros de campo, instalação e poço.
 		measure 'Participação no Total %' = DIVIDE ( [Óleo (m³)], CALCULATE ( [Óleo (m³)], ALL ( dCampo ), ALL ( dInstalacao ), ALL ( dPoco ) ) )
 			formatString: 0.0%
-			displayFolder: 6. Participação
+			displayFolder: 06. Participação
 
 		/// Percentual acumulado do óleo, dos poços que mais produzem para os que menos produzem. Use com dPoco[Poco] no eixo, ordenado pelo óleo.
 		measure 'Pareto % Acumulado' = ```
@@ -141,7 +141,7 @@ createOrReplace
 				    IF ( OleoAtual > 0, DIVIDE ( Acumulado, SUMX ( Pocos, [@Oleo] ) ) )
 				```
 			formatString: 0.0%
-			displayFolder: 6. Participação
+			displayFolder: 06. Participação
 
 		/// Sinaliza poços que pararam de produzir ou tiveram queda de óleo acima de 30% em relação ao mês anterior.
 		measure 'Alerta de Poço' = ```
@@ -155,20 +155,20 @@ createOrReplace
 				        BLANK ()
 				    )
 				```
-			displayFolder: 7. Alertas
+			displayFolder: 07. Alertas
 
 		/// Último mês com dados no modelo, no formato MM/AAAA. Ignora os filtros.
 		measure 'Mês de Atualização' = FORMAT ( CALCULATE ( MAX ( fProducao[Data] ), ALL ( fProducao ) ), "MM/YYYY" )
-			displayFolder: 8. Cartões
+			displayFolder: 08. Cartões
 
 		/// Último mês com dados dentro dos filtros aplicados. Base das medidas dos cartões.
 		measure 'Último Mês Filtrado' = MAX ( fProducao[Data] )
 			formatString: mmm/yyyy
-			displayFolder: 8. Cartões
+			displayFolder: 08. Cartões
 
 		/// Texto para a legenda dos cartões, por exemplo: Em out/2026.
 		measure 'Rótulo Último Mês' = "Em " & FORMAT ( [Último Mês Filtrado], "MMM/YYYY" )
-			displayFolder: 8. Cartões
+			displayFolder: 08. Cartões
 
 		/// Média diária de óleo no último mês com dados, em m³/dia.
 		measure 'Óleo (m³/dia) Último Mês' = ```
@@ -177,7 +177,7 @@ createOrReplace
 				    CALCULATE ( [Óleo (m³/dia)], DATESBETWEEN ( dCalendario[Data], Ult, EOMONTH ( Ult, 0 ) ) )
 				```
 			formatString: #,0
-			displayFolder: 8. Cartões
+			displayFolder: 08. Cartões
 
 		/// Variação da média diária de óleo do último mês em relação ao mesmo mês do ano anterior.
 		measure 'Variação vs Ano Anterior % Último Mês' = ```
@@ -190,7 +190,7 @@ createOrReplace
 				    DIVIDE ( Atual - Anterior, Anterior )
 				```
 			formatString: +0.0%;-0.0%;0.0%
-			displayFolder: 8. Cartões
+			displayFolder: 08. Cartões
 
 		/// Óleo acumulado de janeiro até o último mês com dados do ano, em m³.
 		measure 'Óleo Acumulado no Ano Último Mês' = ```
@@ -199,7 +199,7 @@ createOrReplace
 				    CALCULATE ( [Óleo (m³)], DATESBETWEEN ( dCalendario[Data], DATE ( YEAR ( Ult ), 1, 1 ), EOMONTH ( Ult, 0 ) ) )
 				```
 			formatString: #,0
-			displayFolder: 8. Cartões
+			displayFolder: 08. Cartões
 
 		/// BSW do último mês com dados.
 		measure 'BSW % Último Mês' = ```
@@ -208,7 +208,7 @@ createOrReplace
 				    CALCULATE ( [BSW %], DATESBETWEEN ( dCalendario[Data], Ult, EOMONTH ( Ult, 0 ) ) )
 				```
 			formatString: 0.0%
-			displayFolder: 8. Cartões
+			displayFolder: 08. Cartões
 
 		/// Poços com produção de óleo no último mês com dados.
 		measure 'Poços Produtores Último Mês' = ```
@@ -217,4 +217,167 @@ createOrReplace
 				    CALCULATE ( [Poços Produtores Ativos], DATESBETWEEN ( dCalendario[Data], Ult, EOMONTH ( Ult, 0 ) ) )
 				```
 			formatString: #,0
-			displayFolder: 8. Cartões
+			displayFolder: 08. Cartões
+
+		/// Óleo atribuído às empresas pela participação atual de cada uma no contrato do campo (cadastro de concessionários da ANP). A participação atual vale para todo o histórico.
+		measure 'Óleo Participação Empresa (m³)' = ```
+				SUMX (
+				    fParticipacao,
+				    fParticipacao[Participacao]
+				        * CALCULATE ( [Óleo (m³)], TREATAS ( { fParticipacao[CampoPadrao] }, dCampo[CampoPadrao] ) )
+				)
+				```
+			formatString: #,0
+			displayFolder: 09. Empresas
+
+		/// Óleo total dos campos em que a empresa é a operadora, sem descontar a participação de sócios.
+		measure 'Óleo Operado (m³)' = ```
+				SUMX (
+				    FILTER ( fParticipacao, fParticipacao[Operador] = "Sim" ),
+				    CALCULATE ( [Óleo (m³)], TREATAS ( { fParticipacao[CampoPadrao] }, dCampo[CampoPadrao] ) )
+				)
+				```
+			formatString: #,0
+			displayFolder: 09. Empresas
+
+		/// Fatia da empresa no óleo atribuído a todas as empresas.
+		measure 'Participação da Empresa %' = DIVIDE ( [Óleo Participação Empresa (m³)], CALCULATE ( [Óleo Participação Empresa (m³)], ALL ( dEmpresa ) ) )
+			formatString: 0.0%
+			displayFolder: 09. Empresas
+
+		/// Volume anual de óleo previsto pela ANP para o mar, em m³.
+		measure 'Óleo Previsto (m³)' = SUM ( fPrevisao[OleoPrev_m3] )
+			formatString: #,0
+			displayFolder: 10. Previsto x Realizado
+
+		/// Vazão média de óleo prevista, em m³/dia. Soma as bacias de cada ano e faz a média entre os anos.
+		measure 'Óleo Previsto (m³/dia)' = ```
+				AVERAGEX (
+				    VALUES ( dCalendario[Ano] ),
+				    CALCULATE ( SUM ( fPrevisao[OleoPrevVazao_m3_d] ) )
+				)
+				```
+			formatString: #,0
+			displayFolder: 10. Previsto x Realizado
+
+		/// Desvio do realizado em relação ao previsto, comparando médias diárias. Funciona também com o ano em andamento, porque usa só os meses com dados.
+		measure 'Realizado vs Previsto %' = ```
+				VAR Real = [Óleo (m³/dia)]
+				VAR Prev = [Óleo Previsto (m³/dia)]
+				RETURN IF ( NOT ISBLANK ( Real ) && NOT ISBLANK ( Prev ), DIVIDE ( Real, Prev ) - 1 )
+				```
+			formatString: +0.0%;-0.0%;0.0%
+			displayFolder: 10. Previsto x Realizado
+
+		/// Capacidade nominal de óleo das instalações da lista oficial que produziram no período, em m³/dia. Conta cada instalação uma vez, mesmo com nomes diferentes ao longo dos anos.
+		measure 'Capacidade de Óleo (m³/dia)' = ```
+				SUMX (
+				    FILTER ( VALUES ( dInstalacao[InstalacaoPadrao] ), [Óleo (m³)] > 0 ),
+				    CALCULATE ( MAX ( dInstalacao[CapOleo_m3_d] ) )
+				)
+				```
+			formatString: #,0
+			displayFolder: 11. Instalações
+
+		/// Produção média diária das instalações da lista oficial dividida pela capacidade nominal de óleo delas.
+		measure 'Utilização da Capacidade %' = ```
+				DIVIDE (
+				    CALCULATE ( [Óleo (m³/dia)], dInstalacao[NaListaOficial] = "Sim" ),
+				    [Capacidade de Óleo (m³/dia)]
+				)
+				```
+			formatString: 0.0%
+			displayFolder: 11. Instalações
+
+		/// Primeiro ano com produção na base, ignorando os filtros de data.
+		measure 'Primeiro Ano com Dados' = YEAR ( CALCULATE ( MIN ( fProducao[Data] ), REMOVEFILTERS ( dCalendario ) ) )
+			formatString: 0
+			displayFolder: 12. Visão Executiva
+
+		/// Último ano com produção na base, ignorando os filtros de data.
+		measure 'Último Ano com Dados' = YEAR ( CALCULATE ( MAX ( fProducao[Data] ), REMOVEFILTERS ( dCalendario ) ) )
+			formatString: 0
+			displayFolder: 12. Visão Executiva
+
+		/// Texto do período da página, por exemplo: 2019 a 2026 (2026 até out).
+		measure 'Rótulo Período Executivo' = ```
+				VAR Ult = CALCULATE ( MAX ( fProducao[Data] ), REMOVEFILTERS ( dCalendario ) )
+				RETURN
+				    [Primeiro Ano com Dados] & " a " & [Último Ano com Dados]
+				        & " (" & [Último Ano com Dados] & " até " & FORMAT ( Ult, "mmm" ) & ")"
+				```
+			displayFolder: 12. Visão Executiva
+
+		/// Média diária de óleo no primeiro ano com dados, em m³/dia. Mantém os filtros de campo, bacia e instalação.
+		measure 'Óleo (m³/dia) Primeiro Ano' = ```
+				VAR A = [Primeiro Ano com Dados]
+				RETURN
+				    CALCULATE ( [Óleo (m³/dia)], REMOVEFILTERS ( dCalendario ), dCalendario[Ano] = A )
+				```
+			formatString: #,0
+			displayFolder: 12. Visão Executiva
+
+		/// Média diária de óleo no último ano com dados, em m³/dia. Mantém os filtros de campo, bacia e instalação.
+		measure 'Óleo (m³/dia) Último Ano' = ```
+				VAR A = [Último Ano com Dados]
+				RETURN
+				    CALCULATE ( [Óleo (m³/dia)], REMOVEFILTERS ( dCalendario ), dCalendario[Ano] = A )
+				```
+			formatString: #,0
+			displayFolder: 12. Visão Executiva
+
+		/// Crescimento médio anual composto da média diária de óleo, do primeiro ao último ano com dados. O último ano pode estar incompleto; a média diária evita distorção.
+		measure 'Crescimento Médio Anual %' = ```
+				VAR N = [Último Ano com Dados] - [Primeiro Ano com Dados]
+				VAR Inicio = [Óleo (m³/dia) Primeiro Ano]
+				VAR Fim = [Óleo (m³/dia) Último Ano]
+				RETURN
+				    IF ( N > 0 && Inicio > 0, ( Fim / Inicio ) ^ ( 1 / N ) - 1 )
+				```
+			formatString: +0.0%;-0.0%;0.0%
+			displayFolder: 12. Visão Executiva
+
+		/// Variação da média diária de óleo do primeiro para o último ano com dados.
+		measure 'Variação Primeiro x Último Ano %' = DIVIDE ( [Óleo (m³/dia) Último Ano], [Óleo (m³/dia) Primeiro Ano] ) - 1
+			formatString: +0.0%;-0.0%;0.0%
+			displayFolder: 12. Visão Executiva
+
+		/// Fatia da Bacia de Santos no óleo do último ano com dados.
+		measure 'Participação Santos % Último Ano' = ```
+				VAR A = [Último Ano com Dados]
+				VAR Santos =
+				    CALCULATE ( [Óleo (m³)], REMOVEFILTERS ( dCalendario ), dCalendario[Ano] = A, dBacia[Bacia] = "Santos" )
+				VAR Total =
+				    CALCULATE ( [Óleo (m³)], REMOVEFILTERS ( dCalendario ), dCalendario[Ano] = A, REMOVEFILTERS ( dBacia ) )
+				RETURN
+				    DIVIDE ( Santos, Total )
+				```
+			formatString: 0.0%
+			displayFolder: 12. Visão Executiva
+
+		/// Realizado vs Previsto % calculado só no último ano com dados.
+		measure 'Realizado vs Previsto % Último Ano' = ```
+				VAR A = [Último Ano com Dados]
+				RETURN
+				    CALCULATE ( [Realizado vs Previsto %], REMOVEFILTERS ( dCalendario ), dCalendario[Ano] = A )
+				```
+			formatString: +0.0%;-0.0%;0.0%
+			displayFolder: 12. Visão Executiva
+
+		/// Utilização da Capacidade % calculado só no último ano com dados.
+		measure 'Utilização da Capacidade % Último Ano' = ```
+				VAR A = [Último Ano com Dados]
+				RETURN
+				    CALCULATE ( [Utilização da Capacidade %], REMOVEFILTERS ( dCalendario ), dCalendario[Ano] = A )
+				```
+			formatString: 0.0%
+			displayFolder: 12. Visão Executiva
+
+		/// Participação da Empresa % calculado só no último ano com dados.
+		measure 'Participação da Empresa % Último Ano' = ```
+				VAR A = [Último Ano com Dados]
+				RETURN
+				    CALCULATE ( [Participação da Empresa %], REMOVEFILTERS ( dCalendario ), dCalendario[Ano] = A )
+				```
+			formatString: 0.0%
+			displayFolder: 12. Visão Executiva

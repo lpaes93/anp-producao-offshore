@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "4a73cc2d6783a044707b",
   "position": {
     "x": 1467,
@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dCampo"
+                      "Entity": "dBacia"
                     }
                   },
                   "Property": "Bacia"
                 }
               },
-              "queryRef": "dCampo.Bacia",
+              "queryRef": "dBacia.Bacia",
               "nativeQueryRef": "Bacia",
               "active": true
             }
@@ -77,15 +77,7 @@
       ],
       "general": [
         {
-          "properties": {
-            "selfFilterEnabled": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
+          "properties": {}
         }
       ],
       "items": [

@@ -41,6 +41,7 @@ Site da ANP ──► src/download.py ──► data/raw/ (CSVs + manifesto)
 
 1. **Download** (`src/download.py`): lê a página de dados abertos da ANP, baixa a produção no mar de 2019 em diante e as tabelas auxiliares, e registra cada arquivo em `data/raw/manifesto_download.csv` (URL, data, tamanho e hash SHA-256).
 2. **Transformação** (`src/transform.py`): trata as diferenças de formato entre os anos (separador, codificação, números no formato brasileiro, linhas inteiras entre aspas em 2019 a 2021, nomes com grafias diferentes), separa produção e injeção e grava o modelo em Parquet. Cada execução grava `data/processed/log_transformacao.json` com os arquivos lidos, as tabelas geradas e os totais de conferência.
+   Os cadastros auxiliares (empresas, plataformas em operação e previsão de produção) são lidos por `src/cadastros.py` e ligados à produção por de-paras versionados em `config/`.
 3. **Power BI**: o relatório é salvo como Projeto do Power BI (.pbip), com o modelo e as medidas em arquivos de texto versionáveis.
 
 ## Modelo de dados
@@ -52,9 +53,14 @@ Site da ANP ──► src/download.py ──► data/raw/ (CSVs + manifesto)
 | fProducao | Fato | Poço × campo × instalação × mês: óleo, condensado, gás associado e não associado, água |
 | fInjecao | Fato | Poço × campo × instalação × mês: injeção de gás, água, CO₂, nitrogênio |
 | dPoco | Dimensão | Poço, bacia, estado |
-| dCampo | Dimensão | Campo, bacia, campo agrupado, tipo de área |
-| dInstalacao | Dimensão | Instalação, tipo (FPSO ou outra) |
-| dCalendario | Dimensão | Uma linha por dia: ano, mês, trimestre |
+| dCampo | Dimensão | Campo, nome atual do campo, bacia, campo agrupado, tipo de área, situação e operador |
+| dInstalacao | Dimensão | Instalação, tipo, operador, lâmina d'água, coordenadas e capacidade (lista oficial de plataformas da ANP) |
+| dEmpresa | Dimensão | Empresas concessionárias, com nome curto e grupo |
+| fParticipacao | Fato | Campo × empresa: participação no contrato e indicação do operador |
+| dCampoPadrao | Dimensão (ponte) | Um campo por linha; liga empresas à produção |
+| fPrevisao | Fato | Bacia × ano: previsão de produção publicada pela ANP (2025 a 2029) |
+| dBacia | Dimensão | Bacias da produção e da previsão |
+| dCalendario | Dimensão | Uma linha por dia até o último ano da previsão: ano, mês, trimestre, se o mês tem produção |
 
 **Detalhe importante dos dados:** um mesmo poço pode aparecer em várias linhas no mesmo mês, uma por campo. Isso acontece em reservatórios compartilhados, em que a produção do poço é rateada entre campos (por exemplo, TUPI, SUL DE TUPI e AnC_TUPI, onde "AnC" significa área não contratada). Por isso a contagem de poços usa `DISTINCTCOUNT`, e a dimensão `dCampo` traz a coluna `CampoAgrupado` para somar o campo inteiro.
 
@@ -92,7 +98,12 @@ Total de 01/2019 a 10/2026: 1.457.979.128 m³ de óleo, com BSW médio de 34,6%.
 anp-producao-offshore/
 ├── src/
 │   ├── download.py                 # baixa os dados e grava o manifesto
-│   └── transform.py                # gera o modelo estrela em Parquet e o log
+│   ├── transform.py                # gera o modelo estrela em Parquet e o log
+│   └── cadastros.py                # lê empresas, plataformas e previsão da ANP
+├── config/                         # de-paras manuais versionados, com motivo e fonte
+│   ├── depara_campos.csv           # nomes antigos de campo -> nome atual
+│   ├── depara_instalacoes.csv      # nomes de instalação -> lista oficial
+│   └── empresas.csv                # CNPJ -> nome curto e grupo
 ├── powerbi/
 │   ├── consultas.pq                # consultas Power Query que leem os Parquet
 │   ├── medidas.tmdl                # medidas DAX (aplicar pela exibição TMDL)
@@ -123,8 +134,7 @@ Depois, abra `powerbi/Painel de Produção Offshore no Brasil.pbip` no Power BI 
 ## Próximos passos
 
 - Páginas de campos e instalações, variação mensal, reservatório e alertas de poços.
-- Empresas concessionárias e operadoras dos campos (tabela de campos da ANP).
-- Previsto x realizado com a previsão de produção publicada pela ANP.
+- Páginas de empresas e de previsto x realizado (os dados já estão no modelo desde a versão 1.6).
 - Atualização mensal automática com Apache Airflow em Docker.
 - Atualização automática do painel publicado (hoje, a versão na web é republicada manualmente a partir do Power BI Desktop).
 

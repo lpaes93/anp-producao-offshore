@@ -30,3 +30,28 @@ relationship 6fcc29a5-1559-477b-4016-00629018e7ff
 	fromColumn: fProducao.Instalacao
 	toColumn: dInstalacao.Instalacao
 
+relationship 32385b38-efaf-72af-fe73-d2ec897fc288
+	fromColumn: fPrevisao.Data
+	toColumn: dCalendario.Data
+
+relationship 257876f6-f25b-440c-1287-d92905ac667f
+	fromColumn: fPrevisao.Bacia
+	toColumn: dBacia.Bacia
+
+relationship ab480db8-b526-eb55-f74c-4b34068064fe
+	fromColumn: dCampo.Bacia
+	toColumn: dBacia.Bacia
+
+relationship a711a7d3-4d9f-f097-7819-983d7b19dc31
+	fromColumn: fParticipacao.CNPJ
+	toColumn: dEmpresa.CNPJ
+
+relationship 53d4ac78-677f-b11a-7c4b-3538151247b0
+	fromColumn: dCampo.CampoPadrao
+	toColumn: dCampoPadrao.CampoPadrao
+
+relationship ed0412c8-e6e2-2e58-2358-4fe42e9a3a26
+	crossFilteringBehavior: bothDirections
+	fromColumn: fParticipacao.CampoPadrao
+	toColumn: dCampoPadrao.CampoPadrao
+

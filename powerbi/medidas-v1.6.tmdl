@@ -1,0 +1,73 @@
+createOrReplace
+
+	ref table Medidas
+
+		/// Óleo atribuído às empresas pela participação atual de cada uma no contrato do campo (cadastro de concessionários da ANP). A participação atual vale para todo o histórico.
+		measure 'Óleo Participação Empresa (m³)' = ```
+				SUMX (
+				    fParticipacao,
+				    fParticipacao[Participacao]
+				        * CALCULATE ( [Óleo (m³)], TREATAS ( { fParticipacao[CampoPadrao] }, dCampo[CampoPadrao] ) )
+				)
+				```
+			formatString: #,0
+			displayFolder: 9. Empresas
+
+		/// Óleo total dos campos em que a empresa é a operadora, sem descontar a participação de sócios.
+		measure 'Óleo Operado (m³)' = ```
+				SUMX (
+				    FILTER ( fParticipacao, fParticipacao[Operador] = "Sim" ),
+				    CALCULATE ( [Óleo (m³)], TREATAS ( { fParticipacao[CampoPadrao] }, dCampo[CampoPadrao] ) )
+				)
+				```
+			formatString: #,0
+			displayFolder: 9. Empresas
+
+		/// Fatia da empresa no óleo atribuído a todas as empresas.
+		measure 'Participação da Empresa %' = DIVIDE ( [Óleo Participação Empresa (m³)], CALCULATE ( [Óleo Participação Empresa (m³)], ALL ( dEmpresa ) ) )
+			formatString: 0.0%
+			displayFolder: 9. Empresas
+
+		/// Volume anual de óleo previsto pela ANP para o mar, em m³.
+		measure 'Óleo Previsto (m³)' = SUM ( fPrevisao[OleoPrev_m3] )
+			formatString: #,0
+			displayFolder: 10. Previsto x Realizado
+
+		/// Vazão média de óleo prevista, em m³/dia. Soma as bacias de cada ano e faz a média entre os anos.
+		measure 'Óleo Previsto (m³/dia)' = ```
+				AVERAGEX (
+				    VALUES ( dCalendario[Ano] ),
+				    CALCULATE ( SUM ( fPrevisao[OleoPrevVazao_m3_d] ) )
+				)
+				```
+			formatString: #,0
+			displayFolder: 10. Previsto x Realizado
+
+		/// Desvio do realizado em relação ao previsto, comparando médias diárias. Funciona também com o ano em andamento, porque usa só os meses com dados.
+		measure 'Realizado vs Previsto %' = ```
+				VAR Real = [Óleo (m³/dia)]
+				VAR Prev = [Óleo Previsto (m³/dia)]
+				RETURN IF ( NOT ISBLANK ( Real ) && NOT ISBLANK ( Prev ), DIVIDE ( Real, Prev ) - 1 )
+				```
+			formatString: +0.0%;-0.0%;0.0%
+			displayFolder: 10. Previsto x Realizado
+
+		/// Capacidade nominal de óleo das instalações da lista oficial que produziram no período, em m³/dia. Conta cada instalação uma vez, mesmo com nomes diferentes ao longo dos anos.
+		measure 'Capacidade de Óleo (m³/dia)' = ```
+				SUMX (
+				    FILTER ( VALUES ( dInstalacao[InstalacaoPadrao] ), [Óleo (m³)] > 0 ),
+				    CALCULATE ( MAX ( dInstalacao[CapOleo_m3_d] ) )
+				)
+				```
+			formatString: #,0
+			displayFolder: 11. Instalações
+
+		/// Produção média diária das instalações da lista oficial dividida pela capacidade nominal de óleo delas.
+		measure 'Utilização da Capacidade %' = ```
+				DIVIDE (
+				    CALCULATE ( [Óleo (m³/dia)], dInstalacao[NaListaOficial] = "Sim" ),
+				    [Capacidade de Óleo (m³/dia)]
+				)
+				```
+			formatString: 0.0%
+			displayFolder: 11. Instalações

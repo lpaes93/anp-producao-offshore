@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de Produção Offshore no Brasil | Lucas Paes</title>
+<meta name="description" content="Painel em Power BI da produção de petróleo e gás no mar brasileiro (2019–2026), com dados abertos da ANP.">
+<style>
+  :root { --oleo:#0E4D64; --fundo:#F3F5F8; --borda:#DDE3EA; --texto:#1F2933; --suave:#52606D; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif; background:var(--fundo); color:var(--texto); }
+  header { background:var(--oleo); color:#fff; padding:28px 24px; }
+  header .conteudo, main, footer { max-width:1280px; margin:0 auto; }
+  h1 { margin:0 0 6px; font-size:28px; font-weight:600; }
+  header p { margin:0; opacity:.9; font-size:16px; }
+  main { padding:24px; }
+  .moldura { position:relative; width:100%; aspect-ratio:16/9.6; background:#fff; border:1px solid var(--borda); border-radius:8px; overflow:hidden; }
+  .moldura iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .links { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; }
+  .links a { text-decoration:none; color:var(--oleo); border:1px solid var(--oleo); border-radius:6px; padding:8px 14px; font-weight:600; }
+  .links a:hover { background:var(--oleo); color:#fff; }
+  .nota { color:var(--suave); font-size:14px; margin-top:16px; line-height:1.5; }
+  footer { padding:0 24px 32px; color:var(--suave); font-size:14px; }
+</style>
+</head>
+<body>
+<header><div class="conteudo">
+  <h1>Produção de Petróleo e Gás Offshore no Brasil</h1>
+  <p>Painel em Power BI com dados abertos da ANP, de 2019 a 2026</p>
+</div></header>
+<main>
+  <div class="moldura">
+    <iframe title="Painel de Produção Offshore no Brasil" src="https://app.powerbi.com/view?r=eyJrIjoiMWY1NjhjYzItNzExMC00MmZmLWJkYTUtYmU3MzM4Mzc4NjJiIiwidCI6ImE3ZjljMWRiLTYzMTAtNDcxMy05YzVkLWUwYmRkMDU1MzViYSJ9" allowfullscreen="true"></iframe>
+  </div>
+  <div class="links">
+    <a href="https://app.powerbi.com/view?r=eyJrIjoiMWY1NjhjYzItNzExMC00MmZmLWJkYTUtYmU3MzM4Mzc4NjJiIiwidCI6ImE3ZjljMWRiLTYzMTAtNDcxMy05YzVkLWUwYmRkMDU1MzViYSJ9" target="_blank" rel="noopener">Abrir em tela cheia</a>
+    <a href="https://github.com/lpaes93/anp-producao-offshore" target="_blank" rel="noopener">Código e documentação no GitHub</a>
+  </div>
+  <p class="nota">Pipeline: download rastreável em Python (manifesto com SHA-256) → tratamento em modelo estrela (Parquet) → relatório em Power BI.
+  Os totais do painel foram conferidos com os do script de tratamento. Fonte: <a href="https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/fase-de-desenvolvimento-e-producao">ANP – Dados abertos</a>.</p>
+</main>
+<footer>Lucas Paes · Analista de Dados e BI · Projeto pessoal de portfólio com dados públicos.</footer>
+</body>
+</html>
