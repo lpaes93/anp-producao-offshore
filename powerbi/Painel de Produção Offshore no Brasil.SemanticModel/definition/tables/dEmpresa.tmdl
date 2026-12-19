@@ -41,14 +41,26 @@ table dEmpresa
 
 		annotation SummarizationSetBy = Automatic
 
+	column Logo
+		dataType: string
+		lineageTag: ec0a08e7-9a4d-49d4-ae99-61f4c521496e
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: Logo
+
+		annotation SummarizationSetBy = Automatic
+
 	partition dEmpresa = m
 		mode: import
 		queryGroup: Dimensoes
 		source =
 				let
-				    Fonte = Parquet.Document(File.Contents(PastaDados & "dEmpresa.parquet"))
+				    Fonte = Parquet.Document(File.Contents(PastaDados & "dEmpresa.parquet")),
+				    #"Consultas Mescladas" = Table.NestedJoin(Fonte, {"Grupo"}, Links, {"Grupo"}, "Links", JoinKind.LeftOuter),
+				    #"Links Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "Links", {"Link"}, {"Link"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Links Expandido",{{"Link", "Logo"}})
 				in
-				    Fonte
+				    #"Colunas Renomeadas"
 
 	annotation PBI_NavigationStepName = Navegação
 

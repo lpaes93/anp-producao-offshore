@@ -6,3 +6,14 @@ expression PastaDados = "C:\Users\Lucas\Documents\Projeto Painel de Produção O
 
 	annotation PBI_ResultType = Text
 
+expression Links =
+		let
+		    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("bZPNcsIgFIVfxclaZaoLbZdJ/anxB02qVccFIahoAkhQ0+fprq/hizUxFW2HHdw53zlwLyyXVn1ila2tUiJ5AYBWaRBUMQdzfx33XLkHdVkRREkekWNcFWxjrcpLy4aTfkYV61mpxYjcfOqCRCdU1CgyeQ/24dRzYgmCXFkhhVKbO0PomLDzYnjAw60LMBO4krEJjR6g0chIJafAX4f1MKM4x1rfYuio0O3IrcORMi5NvO2uval7qANSaO4OacrZgAc0MmH9Vx/7aYIByWWVONdptGN7t2QXSc7ZbTcadhy9lnRD4oc+Xqtw8jYy5dUaHXhosykQknIdBIkkDHMN54PMG2dyeOoEveYuhUDcVPfzokiYEHGa22d31wCbTPAQmvHMHAJPzXiAu89FCHvIGCOF5N+HNCEi4VHJy9ouCDbZpeFHM+yPgbwqtZcHWyWfXr7vA/a2JDLOyR/UpNt12iDJFdrB5wpFReuJ8SLnhb0Ld3ABVK78fcPkfh1f0pAw9e9rvDN6+dLjmJFERehcTH/1Aw==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Grupo = _t, Link = _t])
+		in
+		    Fonte
+	lineageTag: cac89a7b-2a32-499f-8a9d-ed36c6c198fb
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

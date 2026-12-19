@@ -18,3 +18,5 @@ Thumbs.db
 
 **/.pbi/cache.abf
 ~$*
+
+src/teste_postgres.py

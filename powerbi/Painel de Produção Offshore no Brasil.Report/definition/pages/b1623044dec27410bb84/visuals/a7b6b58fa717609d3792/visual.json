@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "a7b6b58fa717609d3792",
   "position": {
-    "x": 32,
-    "y": 270,
+    "x": 31.814415907207952,
+    "y": 270.42253521126759,
     "z": 5000,
-    "height": 426,
-    "width": 928,
+    "height": 426.31317315658657,
+    "width": 728.5501242750621,
     "tabOrder": 5000
   },
   "visual": {
@@ -29,21 +29,6 @@
               "queryRef": "dCalendario.Ano",
               "nativeQueryRef": "Ano",
               "active": true
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dCalendario"
-                    }
-                  },
-                  "Property": "Mes"
-                }
-              },
-              "queryRef": "dCalendario.Mes",
-              "nativeQueryRef": "Mes",
-              "active": false
             }
           ]
         },
@@ -65,6 +50,24 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Medidas"
+                  }
+                },
+                "Property": "Óleo (m³/dia)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
@@ -168,7 +171,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Produção mensal de óleo (m³/dia)'"
+                  "Value": "'Produção anual de óleo (m³/dia)'"
                 }
               }
             }

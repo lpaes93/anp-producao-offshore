@@ -19,7 +19,7 @@ queryGroup Dimensoes
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["PastaDados","fInjecao","fProducao","dBacia","dCalendario","dCampo","dInstalacao","dPoco","Medidas","fParticipacao","fPrevisao","dEmpresa","dCampoPadrao"]
+annotation PBI_QueryOrder = ["PastaDados","fInjecao","fProducao","dBacia","dCalendario","dCampo","dInstalacao","dPoco","Medidas","fParticipacao","fPrevisao","dEmpresa","dCampoPadrao","Links"]
 
 annotation PBI_ProTooling = ["DevMode","TMDLView_Desktop"]
 

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "1d7ebee613d66d905042",
   "position": {
-    "x": 980,
-    "y": 270,
+    "x": 784.22535211267609,
+    "y": 270.42253521126759,
     "z": 6000,
-    "height": 428,
-    "width": 924,
+    "height": 427.90389395194694,
+    "width": 607.65534382767191,
     "tabOrder": 6000
   },
   "visual": {
@@ -29,21 +29,6 @@
               "queryRef": "dCalendario.Ano",
               "nativeQueryRef": "Ano",
               "active": true
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dCalendario"
-                    }
-                  },
-                  "Property": "Mes"
-                }
-              },
-              "queryRef": "dCalendario.Mes",
-              "nativeQueryRef": "Mes",
-              "active": false
             }
           ]
         },
@@ -81,6 +66,24 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Medidas"
+                  }
+                },
+                "Property": "Óleo (m³/dia)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
@@ -212,6 +215,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'BottomCenter'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scalar'"
                 }
               }
             }

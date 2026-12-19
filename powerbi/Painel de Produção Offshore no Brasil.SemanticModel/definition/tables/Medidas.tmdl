@@ -81,13 +81,16 @@ table Medidas
 		lineageTag: 6bc5915c-a119-41dc-8184-ffc99d2f4fb7
 
 		formatStringDefinition =
-				VAR nr = [Óleo (m³/dia)]
-				return
-				SWITCH(TRUE(),
-				nr<1000, "0",
-				nr<1000000, "#,.0 K",
-				nr<1000000000, "#,,.0 Mi",
-				nr>=1000000000, "#,,,.0 Bi")
+				VAR nr = SELECTEDMEASURE ()
+				VAR a = ABS ( nr )
+				RETURN
+				    SWITCH (
+				        TRUE (),
+				        a < 1E3, "#,0",
+				        a < 1E6, "#,.0 mil",
+				        a < 1E9, "#,,.0 Mi",
+				        "#,,,.0 Bi"
+				    )
 
 	/// Média diária de óleo no período, em barris por dia.
 	measure 'Óleo (bbl/dia)' = DIVIDE ( [Óleo (bbl)], [Dias no Período] )
@@ -379,13 +382,16 @@ table Medidas
 		lineageTag: 20ed8c99-792d-4909-9acc-aa2c64b9cc1d
 
 		formatStringDefinition =
-				VAR nr = [Óleo (m³/dia) Último Ano]
-				return
-				SWITCH(TRUE(),
-				nr<1000, "0",
-				nr<1000000, "#,.0 K",
-				nr<1000000000, "#,,.0 Mi",
-				nr>=1000000000, "#,,,.0 Bi")
+				VAR nr = SELECTEDMEASURE ()
+				VAR a = ABS ( nr )
+				RETURN
+				    SWITCH (
+				        TRUE (),
+				        a < 1E3, "#,0",
+				        a < 1E6, "#,.0 mil",
+				        a < 1E9, "#,,.0 Mi",
+				        "#,,,.0 Bi"
+				    )
 
 	/// Crescimento médio anual composto da média diária de óleo, do primeiro ao último ano com dados. O último ano pode estar incompleto; a média diária evita distorção.
 	measure 'Crescimento Médio Anual %' =
